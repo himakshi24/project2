@@ -1,0 +1,27 @@
+---
+description: FaceAttendApp project context and conventions
+alwaysApply: true
+---
+
+# FaceAttendApp – Project Rules
+
+## Project Overview
+FaceAttendApp is a React Native (Expo) mobile app for **face-based attendance** with:
+- **Login/Register** – Email-based auth; profile stored in AsyncStorage
+- **Face Check-in/Check-out** – Camera + location geofence (must be within office radius)
+- **Attendance History** – Logs with date, time, status (On Time / Early / Late)
+- **Leave Requests** – Earned, Sick, Casual leave with balances
+- **Profile** – User info and app settings (office location, radius)
+
+## Tech Stack
+- **Expo SDK ~54** – expo-camera, expo-location, expo-face-detector
+- **React Navigation** (native-stack + bottom-tabs)
+- **React Native Paper** (MD3 theme, primary #6200ee)
+- **AsyncStorage** – All data local (no backend); keys: `@attendance_logs`, `@leave_requests`, `@user_profile`, `@auth_user`, `@app_settings`, `@leave_balances`
+
+## Conventions
+- Use **functional components** and hooks; keep screens in `src/screens/`, services in `src/services/`
+- **No hardcoded credentials** – use placeholder/demo values (e.g. demo@example.com) in default profile
+- **DataStore.js** is the single source for auth, attendance, leave, profile, settings – do not duplicate storage logic
+- Working hours for status: **10 AM–7 PM** (On Time); before 10 = Early, after 7 = Late
+- Office location and radius are in settings; geofence uses Haversine distance (meters)

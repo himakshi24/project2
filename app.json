@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "FaceAttendApp",
+    "slug": "FaceAttendApp",
+    "version": "1.0.0",
+    "plugins": [
+      [
+        "expo-camera",
+        {"cameraPermission": "Allow FaceAttend to access your camera for face recognition."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysPermission": "Allow FaceAttend to access your location to verify check-in office."
+        }
+      ]
+    ],
+    "android": {
+      "permissions": ["CAMERA", "ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION"],
+      "package": "com.yourcompany.faceattend"
+    }
+  }
+}

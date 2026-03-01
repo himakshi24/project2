@@ -1,0 +1,25 @@
+---
+description: React Native and screen patterns for FaceAttendApp
+globs: src/screens/**/*.js
+alwaysApply: false
+---
+
+# React Native Screen Patterns
+
+## Screen Structure
+- Import `DataStore` from `../services/DataStore` (or appropriate relative path)
+- Use `react-native-paper` components: `Text`, `Button`, `TextInput`, `Card`, `Surface`, `IconButton`, etc.
+- Use `@react-navigation/native` for `navigation.navigate()`, `navigation.goBack()`, `navigation.replace()`
+
+## Styling
+- Prefer `StyleSheet.create()` at bottom of file; use theme primary `#6200ee` and surface `#f8f9ff`
+- Use `SafeAreaView` / `SafeAreaProvider` for top-level screens where needed
+
+## AsyncStorage & State
+- All persistence goes through `DataStore`; never use `AsyncStorage` directly in screens
+- Use `useState` + `useEffect` for loading profile, logs, or settings on focus; consider `useIsFocused()` for refresh on tab/screen focus
+
+## Permissions
+- Camera: `useCameraPermissions()` from expo-camera
+- Location: `Location.requestForegroundPermissionsAsync()` and `Location.getCurrentPositionAsync()`
+- Handle permission denied states and show clear UI feedback
